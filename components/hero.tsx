@@ -311,18 +311,28 @@ export function Hero({ saints }: { saints: Saint[] }) {
                 <div className="space-y-2.5 sm:space-y-3 py-1 text-xs font-[200]">
                   <Link
                     href={`/saints/${currentSaint.id}`}
-                    className="block relative h-44 sm:h-52 w-full rounded-xl overflow-hidden border border-[rgba(194,189,206,0.15)] bg-[#271C31] group/img cursor-pointer shadow-inner"
+                    className="block relative h-48 sm:h-56 w-full rounded-xl overflow-hidden border border-[rgba(194,189,206,0.15)] bg-[#271C31] group/img cursor-pointer shadow-inner"
                     title={`View chronicle of ${localizedFeatured.name}`}
                   >
                     {currentSaint.images && currentSaint.images.length > 0 ? (
-                      <Image
-                        src={currentSaint.images[0]}
-                        alt={localizedFeatured.name}
-                        fill
-                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 420px"
-                        className="object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
-                        priority
-                      />
+                      <>
+                        <Image
+                          src={currentSaint.images[0]}
+                          alt=""
+                          fill
+                          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 420px"
+                          className="object-cover blur-2xl scale-110 opacity-30 pointer-events-none"
+                          aria-hidden="true"
+                        />
+                        <Image
+                          src={currentSaint.images[0]}
+                          alt={localizedFeatured.name}
+                          fill
+                          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 420px"
+                          className="object-contain p-2 transition-transform duration-500 group-hover/img:scale-[1.03]"
+                          priority
+                        />
+                      </>
                     ) : (
                       <div className="h-full flex items-center justify-center text-xs text-[#C2BDCE]/60">
                         {localizedFeatured.name}

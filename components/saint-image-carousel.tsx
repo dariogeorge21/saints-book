@@ -10,6 +10,7 @@ export interface SaintImageCarouselProps {
   name: string;
   feastDate?: string;
   aspectRatio?: string;
+  fit?: "contain" | "cover";
   className?: string;
   priority?: boolean;
   showControls?: boolean;
@@ -33,6 +34,7 @@ export function SaintImageCarousel({
   name,
   feastDate,
   aspectRatio = "aspect-[4/3]",
+  fit = "contain",
   className,
   priority = false,
   showControls = true,
@@ -155,12 +157,27 @@ export function SaintImageCarousel({
             )}
             aria-hidden={!isActive}
           >
+            {fit === "contain" && (
+              <Image
+                src={src}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover blur-2xl scale-110 opacity-30 pointer-events-none"
+                aria-hidden="true"
+              />
+            )}
             <Image
               src={src}
               alt={`${name} — Image ${index + 1}`}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              className={cn(
+                "transition-transform duration-700",
+                fit === "contain"
+                  ? "object-contain p-2 group-hover:scale-[1.02]"
+                  : "object-cover group-hover:scale-105"
+              )}
               priority={priority && index === 0}
             />
             {/* Subtle bottom vignette gradient for text contrast */}

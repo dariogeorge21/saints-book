@@ -496,7 +496,8 @@ export function SaintReader({
           images={saint.images || []}
           name={localized.name}
           feastDate={localized.feastDate}
-          aspectRatio="aspect-[16/10]"
+          aspectRatio="h-[300px] sm:h-[380px] md:h-[420px] w-full"
+          fit="contain"
           className="shadow-[0_20px_50px_rgba(0,0,0,0.45)] border-[#FF2477]/30"
           priority={true}
         />
