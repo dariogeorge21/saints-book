@@ -21,7 +21,7 @@ async function verifyContent() {
 
   // 2. Verify each saint's files exist and are populated
   for (const item of index.items) {
-    console.log(`\nVerifying [${item.id}]: "${item.name}"`);
+    console.log(`\nVerifying [${item.id}]`);
 
     // Check profile.json
     const profilePath = path.join(projectRoot, item.profile);

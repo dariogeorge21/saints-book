@@ -84,14 +84,6 @@ npm run content:sync
 ```json
 {
   "id": "st-francis-of-assisi",
-  "name": "St. Francis of Assisi",
-  "latinName": "Sanctus Franciscus Assisiensis",
-  "epithet": "Founder of the Franciscans • Patron of Ecology",
-  "feastDate": "October 4",
-  "feastMonth": "October",
-  "era": "Medieval",
-  "location": "Assisi, Italy",
-  "patronage": ["Animals", "Ecology", "Italy", "Merchants", "Peace"],
   "path": "content/st-francis-of-assisi",
   "profile": "content/st-francis-of-assisi/profile.json",
   "languages": ["en", "ml", "hi"],
@@ -111,37 +103,43 @@ npm run content:sync
   }
 }
 ```
-*Tip: Update `"totalItems"` count in `content/index.json`.*
+*Tip: `npm run content:sync` updates `"items"` and `"totalItems"` automatically.*
 
 ---
 
 ## Programmatic Fetching in Code
 
-Use `@/lib/content` for fetching content in your Next.js components or API handlers:
+Use `@/lib/content` for manifest lookups/types and `@/lib/content-server` for loading profiles, images, and stories on the server:
 
 ```typescript
 import {
   getContentIndex,
   getSaintSummary,
+} from "@/lib/content";
+import {
+  getAllSaints,
   getSaintProfile,
   getSaintStory,
   getCompleteSaint,
-} from "@/lib/content";
+} from "@/lib/content-server";
 
-// 1. Fetch entire index (works in client and server)
+// 1. Fetch lightweight manifest index (safe in client and server)
 const index = getContentIndex();
 console.log(index.items);
 
-// 2. Fetch saint summary from index
+// 2. Fetch saint manifest entry from index
 const summary = getSaintSummary("st-alphonsa");
 
-// 3. Fetch structured profile (Server-side)
+// 3. Fetch all saint profiles + images (Server-side)
+const allSaints = await getAllSaints();
+
+// 4. Fetch structured profile (Server-side)
 const profile = await getSaintProfile("st-alphonsa");
 
-// 4. Fetch markdown story (Server-side)
+// 5. Fetch markdown story (Server-side)
 const shortStory = await getSaintStory("st-alphonsa", "en", "shortStory");
 const longStoryMl = await getSaintStory("st-alphonsa", "ml", "longStory");
 
-// 5. Fetch complete bundle (profile + all stories)
+// 6. Fetch complete bundle (profile + all stories)
 const completeSaint = await getCompleteSaint("st-alphonsa");
 ```

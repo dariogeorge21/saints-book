@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { SaintsBookLogo } from "./saintsbook-logo";
-import { SAINTS } from "@/lib/content";
+import type { Saint } from "@/lib/content";
 import { useLanguage } from "@/lib/language-context";
 import {
   ArrowDownRight,
@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 const AUTO_ROTATE_INTERVAL_MS = 6500;
 const TICK_INTERVAL_MS = 50;
 
-export function Hero() {
+export function Hero({ saints }: { saints: Saint[] }) {
   const { t, getSaintContent, isTransitioning } = useLanguage();
 
   // State for sequential 3D rotating saint showcase (alternating 180° X and Y axis flips)
@@ -36,7 +36,7 @@ export function Hero() {
 
   const cardRef = useRef<HTMLDivElement>(null);
 
-  const currentSaint = SAINTS[currentIndex] || SAINTS[0];
+  const currentSaint = saints[currentIndex] || saints[0];
   const localizedFeatured = getSaintContent(currentSaint);
 
   // Core 180° rotation in X axis and Y axis sequentially
@@ -67,14 +67,14 @@ export function Hero() {
   );
 
   const handleNext = useCallback(() => {
-    const nextIdx = (currentIndex + 1) % SAINTS.length;
+    const nextIdx = (currentIndex + 1) % saints.length;
     handleRotate(nextIdx, "next");
-  }, [currentIndex, handleRotate]);
+  }, [currentIndex, handleRotate, saints.length]);
 
   const handlePrev = useCallback(() => {
-    const prevIdx = (currentIndex - 1 + SAINTS.length) % SAINTS.length;
+    const prevIdx = (currentIndex - 1 + saints.length) % saints.length;
     handleRotate(prevIdx, "prev");
-  }, [currentIndex, handleRotate]);
+  }, [currentIndex, handleRotate, saints.length]);
 
   const handleSelectSaint = useCallback(
     (targetIdx: number) => {
@@ -204,7 +204,7 @@ export function Hero() {
             <div className="pt-5 sm:pt-6 border-t border-[rgba(194,189,206,0.12)] grid grid-cols-2 gap-4 sm:gap-8 max-w-sm text-left">
               <div>
                 <span className="block text-2xl font-[100] text-[#F8F6FA] tracking-widest">
-                  {SAINTS.length}
+                  {saints.length}
                 </span>
                 <span className="text-[10px] font-[200] tracking-[0.2em] sm:tracking-[0.25em] uppercase text-[#C2BDCE]/70">
                   Canonised Lives
@@ -283,7 +283,7 @@ export function Hero() {
                   </div>
                   <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <span className="text-[10px] font-mono tracking-wider sm:tracking-widest uppercase px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#2e2238] border border-[#FF2477]/30 text-[#FF2477] whitespace-nowrap shrink-0 leading-none">
-                      {String(currentIndex + 1).padStart(2, "0")}&nbsp;/&nbsp;{String(SAINTS.length).padStart(2, "0")}
+                      {String(currentIndex + 1).padStart(2, "0")}&nbsp;/&nbsp;{String(saints.length).padStart(2, "0")}
                     </span>
                     <span className="text-[10px] font-mono tracking-wider sm:tracking-widest uppercase px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#2e2238] border border-[rgba(194,189,206,0.15)] text-[#C2BDCE] whitespace-nowrap shrink-0 leading-none">
                       {localizedFeatured.feastDate}
@@ -410,7 +410,7 @@ export function Hero() {
 
             {/* 10 Saint Indicators / Dots with Tooltips */}
             <div className="mt-4 flex items-center justify-center gap-1.5 flex-wrap max-w-md mx-auto px-2">
-              {SAINTS.map((saint, idx) => {
+              {saints.map((saint, idx) => {
                 const localized = getSaintContent(saint);
                 const isActive = idx === currentIndex;
                 return (

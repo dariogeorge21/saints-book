@@ -9,12 +9,12 @@ const contentDir = path.join(projectRoot, "content");
 const indexFile = path.join(contentDir, "index.json");
 
 /**
- * Synchronizes content/index.json as the master registry manifest.
+ * Synchronizes content/index.json as a lightweight filesystem manifest.
  *
  * Architecture Rule:
- * Stories are NEVER inlined or typed in index.json.
- * index.json maps saint metadata (from profile.json) and registers the exact file paths
- * to the markdown chronicles (shortStory.md, longStory.md) across all supported languages.
+ * - profile.json is the single source of truth for saint biographical metadata & translations.
+ * - images are discovered dynamically from content/<id>/images/ on the server.
+ * - stories are NEVER inlined in index.json; only file paths and available languages are registered.
  */
 async function syncIndex() {
   console.log("🔍 Scanning content directory at:", contentDir);
@@ -42,26 +42,6 @@ async function syncIndex() {
         .map((e) => e.name)
         .sort();
 
-      // Detect saint images directory and resolve valid image files
-      const imagesPath = path.join(saintPath, "images");
-      let imagesList = [];
-      let hasImagesDir = false;
-
-      try {
-        const imgStat = await fs.stat(imagesPath);
-        if (imgStat.isDirectory()) {
-          hasImagesDir = true;
-          const imgFiles = await fs.readdir(imagesPath);
-          const validExts = new Set([".jpg", ".jpeg", ".png", ".webp", ".svg", ".avif"]);
-          imagesList = imgFiles
-            .filter((file) => validExts.has(path.extname(file).toLowerCase()))
-            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }))
-            .map((file) => `/api/content/${dirName}/images/${file}`);
-        }
-      } catch {
-        // No images directory present
-      }
-
       const storiesPaths = {};
 
       for (const lang of langDirs) {
@@ -85,41 +65,16 @@ async function syncIndex() {
         };
       }
 
-      // Clean translations without any inlined story arrays
-      const cleanTranslations = {};
-      if (profile.translations) {
-        for (const [langCode, trans] of Object.entries(profile.translations)) {
-          const { story: _omittedStory, ...restOfTranslation } = trans;
-          cleanTranslations[langCode] = restOfTranslation;
-        }
-      }
-
-      // Push clean registry entry mapping the story files
+      // Push lightweight manifest entry (no duplicated profile data or image lists)
       items.push({
         id: profile.id || dirName,
-        name: profile.name,
-        latinName: profile.latinName || "",
-        epithet: profile.epithet,
-        dateOfBirth: profile.dateOfBirth || "",
-        beatifiedDate: profile.beatifiedDate || "",
-        canonisedDate: profile.canonisedDate || "",
-        feastDate: profile.feastDate,
-        feastMonth: profile.feastMonth,
-        era: profile.era,
-        location: profile.location,
-        patronage: profile.patronage || [],
-        attributes: profile.attributes || "",
-        quote: profile.quote || "",
-        translations: cleanTranslations,
         path: `content/${dirName}`,
         profile: `content/${dirName}/profile.json`,
-        imagesDir: hasImagesDir ? `content/${dirName}/images` : undefined,
-        images: imagesList,
         languages: langDirs,
         stories: storiesPaths,
       });
 
-      console.log(`✓ Processed ${dirName} (${langDirs.join(", ")} | ${imagesList.length} images)`);
+      console.log(`✓ Processed ${dirName} (${langDirs.join(", ")})`);
     } catch (err) {
       console.warn(`⚠️ Skipping ${dirName}: missing or invalid profile.json (${err.message})`);
     }

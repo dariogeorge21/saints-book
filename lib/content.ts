@@ -46,7 +46,8 @@ export interface ContentStoryPaths {
   longStory?: string;
 }
 
-export interface ContentSaintItem extends Saint {
+export interface ContentSaintItem {
+  id: string;
   path: string;
   profile: string;
   languages: ContentLanguage[];
@@ -111,32 +112,7 @@ export interface CompleteSaint {
 }
 
 /**
- * All active saints loaded directly from the content/ directory (via index.json).
- * Safe for use in both Client and Server Components.
- */
-export const SAINTS: Saint[] = ((indexJson as unknown as ContentIndex).items || []) as unknown as Saint[];
-
-/**
- * Backward-compatible alias for SAINTS.
- */
-export const SAINTS_DATA: Saint[] = SAINTS;
-
-/**
- * Returns all active saints from the content directory.
- */
-export function getContentSaints(): Saint[] {
-  return SAINTS;
-}
-
-/**
- * Look up a saint by id/slug from the content directory.
- */
-export function getSaintById(id: string): Saint | undefined {
-  return SAINTS.find((s) => s.id === id);
-}
-
-/**
- * Returns the entire content index metadata and items list.
+ * Returns the lightweight content manifest index.
  * Safe for both Server and Client environments.
  */
 export function getContentIndex(): ContentIndex {
@@ -144,7 +120,7 @@ export function getContentIndex(): ContentIndex {
 }
 
 /**
- * Retrieves the index summary for a specific saint by slug / id.
+ * Retrieves the manifest entry for a specific saint by slug / id.
  */
 export function getSaintSummary(id: string): ContentSaintItem | undefined {
   const index = getContentIndex();
@@ -156,21 +132,4 @@ export function getSaintSummary(id: string): ContentSaintItem | undefined {
  */
 export function getAllSaintIds(): string[] {
   return getContentIndex().items.map((item) => item.id);
-}
-
-/**
- * Search content index by name, epithet, patronage, or location.
- */
-export function searchContentIndex(query: string): ContentSaintItem[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return getContentIndex().items;
-
-  return getContentIndex().items.filter((item) => {
-    return (
-      item.name.toLowerCase().includes(q) ||
-      item.epithet.toLowerCase().includes(q) ||
-      item.location.toLowerCase().includes(q) ||
-      item.patronage.some((p) => p.toLowerCase().includes(q))
-    );
-  });
 }

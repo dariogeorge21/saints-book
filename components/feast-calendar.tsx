@@ -2,13 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { SAINTS } from "@/lib/content";
+import type { Saint } from "@/lib/content";
 import { useLanguage } from "@/lib/language-context";
 import { ArrowUpRight, Search, Calendar as CalendarIcon } from "lucide-react";
 import { FilterDropdown } from "@/components/filter-dropdown";
 import { cn } from "@/lib/utils";
 
-export function FeastCalendar() {
+export function FeastCalendar({ saints }: { saints: Saint[] }) {
   const { t, getSaintContent, isTransitioning } = useLanguage();
   const [selectedMonth, setSelectedMonth] = useState<string>("ALL");
   const [search, setSearch] = useState("");
@@ -29,7 +29,7 @@ export function FeastCalendar() {
     "December",
   ];
 
-  const filtered = SAINTS.filter((s) => {
+  const filtered = saints.filter((s) => {
     const matchesMonth = selectedMonth === "ALL" || s.feastMonth === selectedMonth;
     const q = search.toLowerCase().trim();
     if (q === "") return matchesMonth;

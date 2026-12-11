@@ -1,30 +1,59 @@
 import fs from "fs/promises";
 import path from "path";
-import { cache } from "react";
 import {
+  getContentIndex,
   getSaintSummary,
   type ContentLanguage,
   type StoryKind,
+  type Saint,
   type SaintProfile,
   type CompleteSaint,
 } from "./content";
 
-const CONTENT_ROOT = path.join(process.cwd(), "content");
+const VALID_IMAGE_EXTENSIONS = new Set([
+  ".jpg",
+  ".jpeg",
+  ".png",
+  ".webp",
+  ".svg",
+  ".avif",
+]);
 
-function getContentPath(...segments: string[]): string {
-  return path.join(CONTENT_ROOT, ...segments);
+/**
+ * Scans content/[id]/images/ directly on the server and returns sorted API URLs.
+ * Server-only cached function.
+ */
+export async function getSaintImages(id: string): Promise<string[]> {
+  "use cache";
+
+  const imagesPath = path.join(process.cwd(), "content", id, "images");
+
+  try {
+    const stat = await fs.stat(/*turbopackIgnore: true*/ imagesPath);
+    if (!stat.isDirectory()) return [];
+
+    const files = await fs.readdir(/*turbopackIgnore: true*/ imagesPath);
+    return files
+      .filter((file) => VALID_IMAGE_EXTENSIONS.has(path.extname(file).toLowerCase()))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }))
+      .map((file) => `/api/content/${id}/images/${file}`);
+  } catch {
+    return [];
+  }
 }
 
 /**
  * Loads the structured profile for a saint from content/[id]/profile.json.
  * Uses index.json mapping if available, or falls back to standard content path.
- * Server-only function.
+ * Server-only cached function.
  */
-export const getSaintProfile = cache(async function getSaintProfile(
-  id: string
-): Promise<SaintProfile | null> {
+export async function getSaintProfile(id: string): Promise<SaintProfile | null> {
+  "use cache";
+
   const summary = getSaintSummary(id);
-  const rel = summary?.profile ? summary.profile.replace(/^content[\\/]/, "") : `${id}/profile.json`;
+  const rel = summary?.profile
+    ? summary.profile.replace(/^content[\\/]/, "")
+    : `${id}/profile.json`;
   const fullPath = path.join(process.cwd(), "content", rel);
 
   try {
@@ -34,18 +63,56 @@ export const getSaintProfile = cache(async function getSaintProfile(
     console.error(`[content] Failed to load profile for ${id}:`, error);
     return null;
   }
-});
+}
+
+/**
+ * Loads a single saint's profile.json merged with discovered images from content/[id]/images/.
+ * Server-only cached function.
+ */
+export async function getSaintById(id: string): Promise<Saint | null> {
+  "use cache";
+
+  const [profile, images] = await Promise.all([
+    getSaintProfile(id),
+    getSaintImages(id),
+  ]);
+
+  if (!profile) return null;
+
+  return {
+    ...profile,
+    images,
+  };
+}
+
+/**
+ * Loads all registered saints from their individual profile.json files and images/ folders.
+ * Preserves the order of content/index.json.
+ * Server-only cached function.
+ */
+export async function getAllSaints(): Promise<Saint[]> {
+  "use cache";
+
+  const index = getContentIndex();
+  const saints = await Promise.all(
+    index.items.map((item) => getSaintById(item.id))
+  );
+
+  return saints.filter((saint): saint is Saint => saint !== null);
+}
 
 /**
  * Loads the raw markdown story for a saint directly from the content folder.
- * Uses index.json story mapping as the single source of truth.
- * Server-only function.
+ * Uses index.json story mapping as the manifest source.
+ * Server-only cached function.
  */
-export const getSaintStory = cache(async function getSaintStory(
+export async function getSaintStory(
   id: string,
   language: ContentLanguage = "en",
   kind: StoryKind = "shortStory"
 ): Promise<string | null> {
+  "use cache";
+
   const summary = getSaintSummary(id);
 
   // 1. First priority: mapped file path registered in content/index.json
@@ -82,17 +149,20 @@ export const getSaintStory = cache(async function getSaintStory(
   }
 
   return null;
-});
+}
 
 /**
- * Loads the complete saint bundle (profile + all stories in all languages).
- * Fetches all markdown files from the content folder mapped in index.json.
- * Server-only function.
+ * Loads the complete saint bundle (profile + discovered images + all stories in all languages).
+ * Server-only cached function.
  */
-export const getCompleteSaint = cache(async function getCompleteSaint(
-  id: string
-): Promise<CompleteSaint | null> {
-  const profile = await getSaintProfile(id);
+export async function getCompleteSaint(id: string): Promise<CompleteSaint | null> {
+  "use cache";
+
+  const [profile, images] = await Promise.all([
+    getSaintProfile(id),
+    getSaintImages(id),
+  ]);
+
   if (!profile) return null;
 
   const summary = getSaintSummary(id);
@@ -112,7 +182,10 @@ export const getCompleteSaint = cache(async function getCompleteSaint(
   }
 
   return {
-    profile,
+    profile: {
+      ...profile,
+      images,
+    },
     stories,
   };
-});
+}

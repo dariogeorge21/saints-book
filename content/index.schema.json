@@ -18,27 +18,12 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "feastDate", "era", "path", "profile", "languages", "stories"],
+        "required": ["id", "path", "profile", "languages", "stories"],
+        "additionalProperties": false,
         "properties": {
           "id": { "type": "string" },
-          "name": { "type": "string" },
-          "latinName": { "type": "string" },
-          "epithet": { "type": "string" },
-          "feastDate": { "type": "string" },
-          "feastMonth": { "type": "string" },
-          "era": { "type": "string" },
-          "location": { "type": "string" },
-          "patronage": {
-            "type": "array",
-            "items": { "type": "string" }
-          },
           "path": { "type": "string" },
           "profile": { "type": "string" },
-          "imagesDir": { "type": "string" },
-          "images": {
-            "type": "array",
-            "items": { "type": "string" }
-          },
           "languages": {
             "type": "array",
             "items": { "type": "string" }

@@ -9,73 +9,12 @@
     "ml",
     "hi"
   ],
-  "totalItems": 3,
+  "totalItems": 4,
   "items": [
     {
       "id": "st-alphonsa",
-      "name": "St. Alphonsa",
-      "latinName": "Sancta Alphonsa ab Immaculata Conceptione",
-      "epithet": "India’s First Woman Saint • Witness of Patient Faith",
-      "dateOfBirth": "August 19, 1910",
-      "beatifiedDate": "8 February 1986 by Pope John Paul II",
-      "canonisedDate": "12 October 2008 by Pope Benedict XVI",
-      "feastDate": "July 28",
-      "feastMonth": "July",
-      "era": "Modern Era",
-      "location": "Kudamalur & Bharananganam, Kerala, India",
-      "patronage": [
-        "The Sick",
-        "People Facing Illness",
-        "Those Who Suffer",
-        "Students",
-        "Kerala"
-      ],
-      "attributes": "Franciscan Clarist habit, crucifix, rosary, prayer book",
-      "quote": "I feel that the Lord has destined me to be an oblation, a sacrifice of suffering.",
-      "translations": {
-        "ml": {
-          "name": "വിശുദ്ധ അൽഫോൻസാമ്മ",
-          "epithet": "ഭാരതത്തിന്റെ പ്രഥമ വനിതാ വിശുദ്ധ • സഹനത്തിന്റെ ധന്യസാക്ഷി",
-          "dateOfBirth": "1910 ആഗസ്റ്റ് 19",
-          "beatifiedDate": "1986 ഫെബ്രുവരി 8 — ജോൺ പോൾ രണ്ടാമൻ മാർപാപ്പ",
-          "canonisedDate": "2008 ഒക്ടോബർ 12 — ബെനഡിക്ട് പതിനാറാമൻ മാർപാപ്പ",
-          "feastDate": "ജൂലൈ 28",
-          "location": "കുടമാളൂർ & ഭരണങ്ങാനം, കേരളം, ഇന്ത്യ",
-          "patronage": [
-            "രോഗികൾ",
-            "കഷ്ടത അനുഭവിക്കുന്നവർ",
-            "വിദ്യാർത്ഥികൾ",
-            "കേരളം"
-          ],
-          "attributes": "ഫ്രാൻസിസ്കൻ ക്ലാരിസ്റ്റ് സന്യാസ വസ്ത്രം, ക്രൂശിതരൂപം, ജപമാല, പ്രാർത്ഥനാ പുസ്തകം",
-          "quote": "സഹനത്തിന്റെ ഒരു ബലിവസ്തുവായിരിക്കാൻ കർത്താവ് എന്നെ നിശ്ചയിച്ചിരിക്കുന്നുവെന്ന് ഞാൻ അറിയുന്നു."
-        },
-        "hi": {
-          "name": "संत अल्फोंसा",
-          "epithet": "भारत की पहली महिला संत • धैर्यवान विश्वास की साक्षी",
-          "dateOfBirth": "19 अगस्त 1910",
-          "beatifiedDate": "8 फरवरी 1986 — पोप जॉन पॉल द्वितीय द्वारा",
-          "canonisedDate": "12 अक्टूबर 2008 — पोप बेनेडिक्ट सोलहवें द्वारा",
-          "feastDate": "28 जुलाई",
-          "location": "कुदमालूर और भरनांगानम, केरल, भारत",
-          "patronage": [
-            "बीमार लोग",
-            "पीड़ा सहने वाले",
-            "विद्यार्थी",
-            "केरल"
-          ],
-          "attributes": "क्लारिस्ट धर्मबहन का वस्त्र, क्रूस, माला, प्रार्थना पुस्तक",
-          "quote": "मुझे लगता है कि प्रभु ने मुझे दुख-सहन के एक जीवित बलिदान के रूप में चुना है।"
-        }
-      },
       "path": "content/st-alphonsa",
       "profile": "content/st-alphonsa/profile.json",
-      "imagesDir": "content/st-alphonsa/images",
-      "images": [
-        "/api/content/st-alphonsa/images/01-alphonsa-portrait.jpg",
-        "/api/content/st-alphonsa/images/02-alphonsa-clarist.jpg",
-        "/api/content/st-alphonsa/images/03-alphonsa-sketch.jpg"
-      ],
       "languages": [
         "en",
         "hi",
@@ -97,68 +36,33 @@
       }
     },
     {
-      "id": "st-euphrasia",
-      "name": "St. Euphrasia",
-      "latinName": "Sancta Euphrasia a Sacratissimo Corde Iesu",
-      "epithet": "The Praying Mother • Carmelite Contemplative",
-      "dateOfBirth": "October 17, 1877",
-      "beatifiedDate": "3 December 2006 by Pope Benedict XVI",
-      "canonisedDate": "23 November 2014 by Pope Francis",
-      "feastDate": "August 29",
-      "feastMonth": "August",
-      "era": "Modern Era",
-      "location": "Kattoor & Ollur, Thrissur, Kerala, India",
-      "patronage": [
-        "Contemplative Prayer",
-        "Religious Sisters",
-        "The Sick",
-        "Kerala"
+      "id": "st-carlo-acutis",
+      "path": "content/st-carlo-acutis",
+      "profile": "content/st-carlo-acutis/profile.json",
+      "languages": [
+        "en",
+        "hi",
+        "ml"
       ],
-      "attributes": "Carmelite habit, crucifix, rosary, Eucharistic monstrance",
-      "quote": "I will not forget it, not even after death.",
-      "translations": {
-        "ml": {
-          "name": "വിശുദ്ധ എവുപ്രാസ്യാമ്മ",
-          "epithet": "പ്രാർത്ഥിക്കുന്ന അമ്മ • കർമ്മലീത്താ സന്യാസിനി",
-          "dateOfBirth": "1877 ഒക്ടോബർ 17",
-          "beatifiedDate": "2006 ഡിസംബർ 3 — ബെനഡിക്ട് പതിനാറാമൻ മാർപാപ്പ",
-          "canonisedDate": "2014 നവംബർ 23 — ഫ്രാൻസിസ് മാർപാപ്പ",
-          "feastDate": "ആഗസ്റ്റ് 29",
-          "location": "കാട്ടൂർ & ഒല്ലൂർ, തൃശൂർ, കേരളം, ഇന്ത്യ",
-          "patronage": [
-            "ധ്യാന പ്രാർത്ഥന",
-            "സന്യാസിനികൾ",
-            "രോഗികൾ",
-            "കേരളം"
-          ],
-          "attributes": "കർമ്മലീത്താ വസ്ത്രം, ക്രൂശിതരൂപം, ജപമാല, തിരുവോസ്തി അരുളിക്ക",
-          "quote": "മരണശേഷവും ഞാൻ ഇത് മറക്കില്ല."
+      "stories": {
+        "en": {
+          "shortStory": "content/st-carlo-acutis/en/shortStory.md",
+          "longStory": "content/st-carlo-acutis/en/longStory.md"
         },
         "hi": {
-          "name": "संत युफ्रेसिया",
-          "epithet": "प्रार्थना करने वाली मां • कार्मेलाइट तपस्वी",
-          "dateOfBirth": "17 अक्टूबर 1877",
-          "beatifiedDate": "3 दिसंबर 2006 — पोप बेनेडिक्ट सोलहवें द्वारा",
-          "canonisedDate": "23 नवंबर 2014 — पोप फ्रांसिस द्वारा",
-          "feastDate": "29 अगस्त",
-          "location": "कट्टूर और ओल्लूर, त्रिशूर, केरल, भारत",
-          "patronage": [
-            "ध्यानमयी प्रार्थना",
-            "धर्मबहनें",
-            "बीमार लोग",
-            "केरल"
-          ],
-          "attributes": "कार्मेलाइट वस्त्र, क्रूस, माला, पवित्र यूखरिस्त संदूक",
-          "quote": "मैं इसे मृत्यु के बाद भी नहीं भूलूंगी।"
+          "shortStory": "content/st-carlo-acutis/hi/shortStory.md",
+          "longStory": "content/st-carlo-acutis/hi/longStory.md"
+        },
+        "ml": {
+          "shortStory": "content/st-carlo-acutis/ml/shortStory.md",
+          "longStory": "content/st-carlo-acutis/ml/longStory.md"
         }
-      },
+      }
+    },
+    {
+      "id": "st-euphrasia",
       "path": "content/st-euphrasia",
       "profile": "content/st-euphrasia/profile.json",
-      "imagesDir": "content/st-euphrasia/images",
-      "images": [
-        "/api/content/st-euphrasia/images/01-euphrasia-shrine.jpg",
-        "/api/content/st-euphrasia/images/02-euphrasia-portrait.jpg"
-      ],
       "languages": [
         "en",
         "hi",
@@ -181,70 +85,8 @@
     },
     {
       "id": "st-francis-of-assisi",
-      "name": "St. Francis of Assisi",
-      "latinName": "Sanctus Franciscus Assisiensis",
-      "epithet": "Founder of the Franciscans • Patron of Ecology",
-      "dateOfBirth": "c. 1181 / 1182",
-      "beatifiedDate": "Pre-congregation (no separate beatification recorded)",
-      "canonisedDate": "16 July 1228 by Pope Gregory IX",
-      "feastDate": "October 4",
-      "feastMonth": "October",
-      "era": "Medieval",
-      "location": "Assisi, Italy",
-      "patronage": [
-        "Animals",
-        "Ecology",
-        "Italy",
-        "Merchants",
-        "Peace"
-      ],
-      "attributes": "Brown Franciscan habit, Tau cross, birds, lamb, stigmata",
-      "quote": "Praised be You, my Lord, through all Your creatures. — Canticle of the Creatures",
-      "translations": {
-        "ml": {
-          "name": "വിശുദ്ധ ഫ്രാൻസിസ് അസീസി",
-          "epithet": "ഫ്രാൻസിസ്കൻ സഭയുടെ സ്ഥാപകൻ • പ്രകൃതിയുടെ മധ്യസ്ഥൻ",
-          "dateOfBirth": "ഏകദേശം 1181 / 1182",
-          "beatifiedDate": "പുരാതന സഭാ പാരമ്പര്യം",
-          "canonisedDate": "1228 ജൂലൈ 16 — ഗ്രിഗറി ഒൻപതാമൻ മാർപാപ്പ",
-          "feastDate": "ഒക്ടോബർ 4",
-          "location": "അസീസി, ഇറ്റലി",
-          "patronage": [
-            "മൃഗങ്ങൾ",
-            "പരിസ്ഥിതി",
-            "ഇറ്റലി",
-            "വ്യാപാരികൾ",
-            "സമാധാനം"
-          ],
-          "attributes": "ഫ്രാൻസിസ്കൻ സന്യാസ വസ്ത്രം, തൗ കുരിശ്, പക്ഷികൾ, കുഞ്ഞാട്, പഞ്ചക്ഷതങ്ങൾ",
-          "quote": "സകല സൃഷ്ടികളിലൂടെയും എൻ്റെ കർത്താവേ, അങ്ങ് വാഴ്ത്തപ്പെടുമാറാകട്ടെ. — സൃഷ്ടികളുടെ ഗീതം"
-        },
-        "hi": {
-          "name": "संत फ्रांसिस असीसी",
-          "epithet": "फ्रांसिस्कन धर्मसंघ के संस्थापक • पर्यावरण के संरक्षक",
-          "dateOfBirth": "लगभग 1181 / 1182",
-          "beatifiedDate": "प्राचीन कलीसियाई परंपरा",
-          "canonisedDate": "16 जुलाई 1228 — पोप ग्रेगरी नवम द्वारा",
-          "feastDate": "4 अक्टूबर",
-          "location": "असीसी, इटली",
-          "patronage": [
-            "पशु",
-            "पारिस्थितिकी",
-            "इटली",
-            "व्यापारी",
-            "शांति"
-          ],
-          "attributes": "भूरा फ्रांसिस्कन वस्त्र, ताऊ क्रॉस, पक्षी, मेमना, पंच घाव (स्टिग्माटा)",
-          "quote": "हे मेरे प्रभु, अपनी समस्त सृष्टि के द्वारा आपकी स्तुति हो। — सृष्टि का स्तोत्र"
-        }
-      },
       "path": "content/st-francis-of-assisi",
       "profile": "content/st-francis-of-assisi/profile.json",
-      "imagesDir": "content/st-francis-of-assisi/images",
-      "images": [
-        "/api/content/st-francis-of-assisi/images/01-francis-cimabue.jpg",
-        "/api/content/st-francis-of-assisi/images/02-francis-panel.jpg"
-      ],
       "languages": [
         "en",
         "hi",

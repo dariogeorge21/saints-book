@@ -2,8 +2,8 @@ import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
-import { SAINTS, getAllSaintIds } from "@/lib/content";
-import { getCompleteSaint } from "@/lib/content-server";
+import { getAllSaintIds } from "@/lib/content";
+import { getAllSaints, getCompleteSaint, getSaintById, getSaintStory } from "@/lib/content-server";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { SaintReader } from "./saint-reader";
@@ -26,7 +26,7 @@ export async function generateMetadata({
   params,
 }: SaintPageParams): Promise<Metadata> {
   const { id } = await params;
-  const saint = SAINTS.find((s) => s.id === id);
+  const saint = await getSaintById(id);
 
   if (!saint) {
     return {
@@ -37,7 +37,8 @@ export async function generateMetadata({
   }
 
   // Extract a brief excerpt for search engine indexing
-  const excerpt = saint.story?.[0]?.slice(0, 160) || saint.epithet;
+  const shortStory = await getSaintStory(id, "en", "shortStory");
+  const excerpt = shortStory?.slice(0, 160) || saint.epithet;
 
   return {
     title: `${saint.name} — Sacred Life, Milestones & Story`,
@@ -129,21 +130,21 @@ function SaintChronicleSkeleton() {
  */
 async function SaintChronicleContent({ params }: SaintPageParams) {
   const { id } = await params;
-  const saintIndex = SAINTS.findIndex((s) => s.id === id);
+  const saints = await getAllSaints();
+  const saintIndex = saints.findIndex((s) => s.id === id);
 
   if (saintIndex === -1) {
     notFound();
   }
 
-  const saint = SAINTS[saintIndex];
-
-  // Concurrently fetch full raw markdown stories from the filesystem
+  // Concurrently fetch full raw markdown stories and profile from the filesystem
   const completeSaint = await getCompleteSaint(id);
+  const saint = completeSaint?.profile || saints[saintIndex];
 
   // Compute neighboring saints for sequential reading
-  const prevSaint = saintIndex > 0 ? SAINTS[saintIndex - 1] : null;
+  const prevSaint = saintIndex > 0 ? saints[saintIndex - 1] : null;
   const nextSaint =
-    saintIndex < SAINTS.length - 1 ? SAINTS[saintIndex + 1] : null;
+    saintIndex < saints.length - 1 ? saints[saintIndex + 1] : null;
 
   return (
     <SaintReader
