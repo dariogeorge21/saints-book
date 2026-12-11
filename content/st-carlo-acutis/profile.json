@@ -1,0 +1,57 @@
+{
+  "id": "st-carlo-acutis",
+  "name": "St. Carlo Acutis",
+  "latinName": "Sanctus Carolus Acutis",
+  "epithet": "First Millennial Saint • Patron of the Internet",
+  "dateOfBirth": "May 3, 1991",
+  "beatifiedDate": "10 October 2020 by Pope Francis",
+  "canonisedDate": "7 September 2025 by Pope Leo XIV",
+  "feastDate": "October 12",
+  "feastMonth": "October",
+  "era": "Modern Era",
+  "location": "Milan & Assisi, Italy",
+  "patronage": [
+    "Internet",
+    "Computer Programmers",
+    "Youth",
+    "Web Designers"
+  ],
+  "attributes": "Laptop, rosary, Eucharist, red polo shirt, jeans, sneakers",
+  "quote": "The Eucharist is my highway to heaven.",
+  "translations": {
+    "ml": {
+      "name": "വിശുദ്ധ കാർലോ അക്യുട്ടിസ്",
+      "epithet": "ആദ്യത്തെ മില്ലേനിയൽ വിശുദ്ധൻ • ഇന്റർനെറ്റിന്റെ മധ്യസ്ഥൻ",
+      "dateOfBirth": "1991 മെയ് 3",
+      "beatifiedDate": "2020 ഒക്ടോബർ 10 (ഫ്രാൻസിസ് മാർപാപ്പ)",
+      "canonisedDate": "2025 സെപ്റ്റംബർ 7 (ലിയോ പതിനാലാമൻ മാർപാപ്പ)",
+      "feastDate": "ഒക്ടോബർ 12",
+      "location": "മിലാൻ & അസീസി, ഇറ്റലി",
+      "patronage": [
+        "ഇന്റർനെറ്റ്",
+        "കമ്പ്യൂട്ടർ പ്രോഗ്രാമർമാർ",
+        "യുവജനങ്ങൾ",
+        "വെബ് ഡിസൈനർമാർ"
+      ],
+      "attributes": "ലാപ്‌ടോപ്പ്, ജപമാല, ദിവ്യകാരുണ്യം, ചുവന്ന പോളോ ഷർട്ട്, ജീൻസ്, സ്നീക്കേഴ്സ്",
+      "quote": "ദിവ്യകാരുണ്യമാണ് സ്വർഗ്ഗത്തിലേക്കുള്ള എന്റെ രാജപാത."
+    },
+    "hi": {
+      "name": "संत कार्लो अकुटिस",
+      "epithet": "प्रथम मिलेनियल संत • इंटरनेट के संरक्षक",
+      "dateOfBirth": "3 मई 1991",
+      "beatifiedDate": "10 अक्टूबर 2020 (पोप फ्रांसिस द्वारा)",
+      "canonisedDate": "7 सितंबर 2025 (पोप लियो XIV द्वारा)",
+      "feastDate": "12 अक्टूबर",
+      "location": "मिलान और असीसी, इटली",
+      "patronage": [
+        "इंटरनेट",
+        "कंप्यूटर प्रोग्रामर",
+        "युवा",
+        "वेब डिज़ाइनर"
+      ],
+      "attributes": "लैपटॉप, रोज़री, यूखरिस्त, लाल पोलो शर्ट, जींस, स्नीकर्स",
+      "quote": "यूखरिस्त स्वर्ग जाने का मेरा राजमार्ग है।"
+    }
+  }
+}
