@@ -16,12 +16,14 @@ import {
   Check,
   Type,
   AlignLeft,
+  FileDown,
 } from "lucide-react";
 
 import { useLanguage } from "@/lib/language-context";
 import { SUPPORTED_LANGUAGES, SupportedLanguage } from "@/lib/i18n";
 import { MarkdownRenderer } from "@/components/markdown-renderer";
 import { SaintImageCarousel } from "@/components/saint-image-carousel";
+import { SaintPdfSheet } from "@/components/saint-pdf-sheet";
 import { cn } from "@/lib/utils";
 import type { SaintReaderProps, StoryFormat } from "./types";
 
@@ -178,6 +180,21 @@ export function SaintReader({
   const [isStickyVisible, setIsStickyVisible] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
 
+  // Export current chronicle as a clean A4 PDF sheet via browser print
+  const handleExportPdf = () => {
+    const previousTitle = document.title;
+    document.title = `${saint.id}-${readerLanguage}-${storyFormat}`;
+
+    const restoreTitle = () => {
+      document.title = previousTitle;
+      window.removeEventListener("afterprint", restoreTitle);
+    };
+
+    window.addEventListener("afterprint", restoreTitle);
+    window.print();
+    setTimeout(restoreTitle, 1500);
+  };
+
   // Monitor scroll position: active strictly when viewport is within the reading section
   useEffect(() => {
     const handleScroll = () => {
@@ -205,9 +222,10 @@ export function SaintReader({
   }, [activeMarkdownContent]);
 
   return (
+    <>
     <div
       className={cn(
-        "space-y-12 transition-all duration-300",
+        "space-y-12 transition-all duration-300 print:hidden",
         (isGlobalTransitioning || isLocalTransitioning) && "lang-switch-active",
         readerLanguage === "ml" && "font-malayalam",
         readerLanguage === "hi" && "font-hindi"
@@ -286,6 +304,17 @@ export function SaintReader({
                 A+
               </button>
             </div>
+
+            {/* Export A4 PDF Button */}
+            <button
+              type="button"
+              onClick={handleExportPdf}
+              className="p-1.5 sm:p-2 rounded-xl bg-[#352741]/90 border border-[rgba(194,189,206,0.15)] text-[#C2BDCE] hover:text-[#FF2477] transition-colors cursor-pointer shrink-0"
+              title={t("story.exportPdf")}
+              aria-label={t("story.exportPdf")}
+            >
+              <FileDown className="w-3.5 sm:w-4 h-3.5 sm:h-4 stroke-[1.5]" />
+            </button>
 
             {/* Share Button */}
             <button
@@ -401,6 +430,18 @@ export function SaintReader({
               A+
             </button>
           </div>
+
+          {/* Export A4 PDF Button */}
+          <button
+            type="button"
+            onClick={handleExportPdf}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#352741]/80 border border-[rgba(194,189,206,0.15)] text-xs font-[200] tracking-wide text-[#C2BDCE] hover:text-[#FF2477] hover:border-[#FF2477]/40 transition-colors cursor-pointer"
+            title={t("story.exportPdf")}
+            aria-label={t("story.exportPdf")}
+          >
+            <FileDown className="w-4 h-4 stroke-[1.5]" />
+            <span>{t("story.exportPdf")}</span>
+          </button>
 
           {/* Share Button */}
           <button
@@ -729,5 +770,28 @@ export function SaintReader({
         )}
       </nav>
     </div>
+
+    {/* Dedicated Light-Paper A4 Print/PDF Sheet */}
+    <SaintPdfSheet
+      saint={saint}
+      localized={localized}
+      story={activeMarkdownContent}
+      language={readerLanguage}
+      storyFormat={storyFormat}
+      labels={{
+        archive: t("story.archive"),
+        formatLabel:
+          storyFormat === "longStory"
+            ? t("story.fullChronicle")
+            : t("story.shortSummary"),
+        dob: t("story.dob"),
+        beatified: t("story.beatified"),
+        canonised: t("story.canonised"),
+        feastDay: t("story.feastDay"),
+        patronages: t("story.patronages"),
+        iconography: t("story.iconography"),
+      }}
+    />
+    </>
   );
 }

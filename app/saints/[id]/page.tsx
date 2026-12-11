@@ -166,13 +166,15 @@ async function SaintChronicleContent({ params }: SaintPageParams) {
  */
 export default function SaintStoryPage({ params }: SaintPageParams) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#3B2D47] text-[#C2BDCE] selection:bg-[#FF2477] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#3B2D47] text-[#C2BDCE] selection:bg-[#FF2477] selection:text-white print:bg-white print:text-[#1f1629]">
       {/* Global Navigation Bar */}
-      <Navbar />
+      <div className="print:hidden">
+        <Navbar />
+      </div>
 
       {/* Main Archival Canvas */}
-      <main className="flex-1 py-8 sm:py-16 md:py-20">
-        <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8">
+      <main className="flex-1 py-8 sm:py-16 md:py-20 print:py-0">
+        <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 print:max-w-none print:px-0">
           <Suspense fallback={<SaintChronicleSkeleton />}>
             <SaintChronicleContent params={params} />
           </Suspense>
@@ -180,7 +182,9 @@ export default function SaintStoryPage({ params }: SaintPageParams) {
       </main>
 
       {/* Global Footer */}
-      <Footer />
+      <div className="print:hidden">
+        <Footer />
+      </div>
     </div>
   );
 }

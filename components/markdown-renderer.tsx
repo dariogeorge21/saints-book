@@ -97,32 +97,115 @@ const MARKDOWN_COMPONENTS: Components = {
   ),
 };
 
+const PRINT_MARKDOWN_COMPONENTS: Components = {
+  h1: ({ node: _node, ...props }) => (
+    <h1
+      className="text-xl font-semibold uppercase tracking-[0.1em] text-[#1f1629] border-b border-[#d6cfd9] pb-2 mt-6 mb-3 first:mt-0"
+      {...props}
+    />
+  ),
+  h2: ({ node: _node, ...props }) => (
+    <h2
+      className="text-base font-semibold uppercase tracking-[0.08em] text-[#1f1629] mt-5 mb-2.5 flex items-center gap-2 before:content-[''] before:inline-block before:w-1 before:h-4 before:bg-[#9d174d] before:rounded-full"
+      {...props}
+    />
+  ),
+  h3: ({ node: _node, ...props }) => (
+    <h3
+      className="text-sm font-semibold tracking-wide text-[#9d174d] mt-4 mb-1.5"
+      {...props}
+    />
+  ),
+  p: ({ node: _node, ...props }) => (
+    <p
+      className="text-[10.5pt] leading-[1.68] font-normal text-[#2b2135] mb-3"
+      {...props}
+    />
+  ),
+  strong: ({ node: _node, ...props }) => (
+    <strong className="font-semibold text-[#1f1629]" {...props} />
+  ),
+  em: ({ node: _node, ...props }) => (
+    <em className="italic text-[#3b2d47]" {...props} />
+  ),
+  blockquote: ({ node: _node, ...props }) => (
+    <blockquote
+      className="my-4 p-3 rounded-lg bg-[#f8f5fa] border-l-2 border-[#9d174d] border-y border-r border-[#e5deea] italic text-[10pt] leading-[1.6] text-[#2b2135]"
+      {...props}
+    />
+  ),
+  ul: ({ node: _node, ...props }) => (
+    <ul
+      className="list-disc pl-5 space-y-1.5 mb-3 text-[10.5pt] leading-[1.6] text-[#2b2135] marker:text-[#9d174d]"
+      {...props}
+    />
+  ),
+  ol: ({ node: _node, ...props }) => (
+    <ol
+      className="list-decimal pl-5 space-y-1.5 mb-3 text-[10.5pt] leading-[1.6] text-[#2b2135] marker:text-[#9d174d]"
+      {...props}
+    />
+  ),
+  li: ({ node: _node, ...props }) => <li className="pl-1" {...props} />,
+  table: ({ node: _node, ...props }) => (
+    <div className="my-4 rounded-lg border border-[#d6cfd9] overflow-hidden">
+      <table className="w-full text-left text-[9.5pt]" {...props} />
+    </div>
+  ),
+  thead: ({ node: _node, ...props }) => (
+    <thead
+      className="border-b border-[#d6cfd9] bg-[#f4eff7] text-[8.5pt] font-semibold uppercase tracking-wider text-[#9d174d]"
+      {...props}
+    />
+  ),
+  th: ({ node: _node, ...props }) => (
+    <th className="px-3 py-2 font-semibold" {...props} />
+  ),
+  td: ({ node: _node, ...props }) => (
+    <td
+      className="px-3 py-2 border-t border-[#e5deea] text-[#2b2135]"
+      {...props}
+    />
+  ),
+  hr: ({ node: _node, ...props }) => (
+    <hr className="my-4 border-0 h-[1px] bg-[#e5deea]" {...props} />
+  ),
+  a: ({ node: _node, ...props }) => (
+    <a className="text-[#9d174d] underline underline-offset-2" {...props} />
+  ),
+};
+
 export interface MarkdownRendererProps {
   content: string;
   className?: string;
   fontSize?: "sm" | "md" | "lg";
+  variant?: "default" | "print";
 }
 
 export const MarkdownRenderer = memo(function MarkdownRenderer({
   content,
   className,
   fontSize = "md",
+  variant = "default",
 }: MarkdownRendererProps) {
   if (!content || !content.trim()) {
     return null;
   }
 
+  const isPrint = variant === "print";
+
   return (
     <div
       className={cn(
-        "markdown-chronicle space-y-6 text-[#C2BDCE]",
-        `reader-font-${fontSize}`,
+        isPrint
+          ? "markdown-chronicle-print space-y-3 text-[#2b2135]"
+          : cn("markdown-chronicle space-y-6 text-[#C2BDCE]", `reader-font-${fontSize}`),
         className
       )}
     >
       <ReactMarkdown
         remarkPlugins={REMARK_PLUGINS}
-        components={MARKDOWN_COMPONENTS}
+        components={isPrint ? PRINT_MARKDOWN_COMPONENTS : MARKDOWN_COMPONENTS}
       >
         {content}
       </ReactMarkdown>
