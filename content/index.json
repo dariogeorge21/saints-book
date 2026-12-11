@@ -9,7 +9,7 @@
     "ml",
     "hi"
   ],
-  "totalItems": 5,
+  "totalItems": 6,
   "items": [
     {
       "id": "st-alphonsa",
@@ -128,6 +128,30 @@
         "ml": {
           "shortStory": "content/st-francis-of-assisi/ml/shortStory.md",
           "longStory": "content/st-francis-of-assisi/ml/longStory.md"
+        }
+      }
+    },
+    {
+      "id": "st-padre-pio",
+      "path": "content/st-padre-pio",
+      "profile": "content/st-padre-pio/profile.json",
+      "languages": [
+        "en",
+        "hi",
+        "ml"
+      ],
+      "stories": {
+        "en": {
+          "shortStory": "content/st-padre-pio/en/shortStory.md",
+          "longStory": "content/st-padre-pio/en/longStory.md"
+        },
+        "hi": {
+          "shortStory": "content/st-padre-pio/hi/shortStory.md",
+          "longStory": "content/st-padre-pio/hi/longStory.md"
+        },
+        "ml": {
+          "shortStory": "content/st-padre-pio/ml/shortStory.md",
+          "longStory": "content/st-padre-pio/ml/longStory.md"
         }
       }
     }

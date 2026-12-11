@@ -1,0 +1,60 @@
+{
+  "id": "st-padre-pio",
+  "name": "St. Padre Pio of Pietrelcina",
+  "latinName": "Sanctus Pius a Pietrelcina",
+  "epithet": "Stigmatist & Mystic • Patron of Civil Defense Volunteers & Adolescents",
+  "dateOfBirth": "May 25, 1887",
+  "beatifiedDate": "2 May 1999 by Pope John Paul II",
+  "canonisedDate": "16 June 2002 by Pope John Paul II",
+  "feastDate": "September 23",
+  "feastMonth": "September",
+  "era": "Modern Era",
+  "location": "San Giovanni Rotondo, Apulia, Italy",
+  "patronage": [
+    "Civil defense volunteers",
+    "Adolescents",
+    "Stress relief",
+    "January blues",
+    "Pietrelcina"
+  ],
+  "attributes": "Capuchin habit, stigmata, fingerless gloves, rosary, confessional, white beard",
+  "quote": "Pray, hope, and don't worry. Worry is useless. God is merciful and will hear your prayer.",
+  "translations": {
+    "ml": {
+      "name": "പിയട്രെൽസിനയിലെ വിശുദ്ധ പാദ്രെ പിയോ",
+      "epithet": "പഞ്ചക്ഷതധാരിയും മിസ്റ്റിക്കും • സിവിൽ ഡിഫൻസ് വോളണ്ടിയർമാരുടെയും കൗമാരക്കാരുടെയും മധ്യസ്ഥൻ",
+      "dateOfBirth": "1887 മെയ് 25",
+      "beatifiedDate": "1999 മെയ് 2 (ജോൺ പോൾ രണ്ടാമൻ മാർപ്പാപ്പ)",
+      "canonisedDate": "2002 ജൂൺ 16 (ജോൺ പോൾ രണ്ടാമൻ മാർപ്പാപ്പ)",
+      "feastDate": "സെപ്റ്റംബർ 23",
+      "location": "സാൻ ജിയോവാനി റൊട്ടോണ്ടോ, അപ്പൂലിയ, ഇറ്റലി",
+      "patronage": [
+        "സിവിൽ ഡിഫൻസ് വോളണ്ടിയർമാർ",
+        "കൗമാരക്കാർ",
+        "മാനസിക സമ്മർദ്ദത്തിൽ നിന്നുള്ള ആശ്വാസം",
+        "ജനുവരി വിഷാദം",
+        "പിയട്രെൽസിന"
+      ],
+      "attributes": "കപ്പുച്ചിൻ സഭാ വസ്ത്രം, പഞ്ചക്ഷതങ്ങൾ, വിരലുകളില്ലാത്ത കൈയുറകൾ, ജപമാല, കുമ്പസാരക്കൂട്, വെളുത്ത താടി",
+      "quote": "പ്രാർത്ഥിക്കുക, പ്രത്യാശിക്കുക, ഉത്കണ്ഠപ്പെടാതിരിക്കുക. ഉത്കണ്ഠ നിഷ്പ്രയോജനമാണ്. ദൈവം കരുണയുള്ളവനാണ്, അവിടുന്ന് നിങ്ങളുടെ പ്രാർത്ഥന കേൾക്കും."
+    },
+    "hi": {
+      "name": "पिएत्रेल्सिना के संत पाद्रे पियो",
+      "epithet": "पंचघावधारी और रहस्यवादी • नागरिक सुरक्षा स्वयंसेवकों और किशोरों के संरक्षक",
+      "dateOfBirth": "25 मई 1887",
+      "beatifiedDate": "2 मई 1999 को पोप जॉन पॉल द्वितीय द्वारा",
+      "canonisedDate": "16 जून 2002 को पोप जॉन पॉल द्वितीय द्वारा",
+      "feastDate": "23 सितंबर",
+      "location": "सैन जियोवानी रोटोंडो, अपुलिया, इटली",
+      "patronage": [
+        "नागरिक सुरक्षा स्वयंसेवक",
+        "किशोर",
+        "तनाव से मुक्ति",
+        "जनवरी की उदासी",
+        "पिएत्रेल्सिना"
+      ],
+      "attributes": "कपुचिन वस्त्र, स्टिग्माटा (क्रूस के घाव), बिना उंगलियों वाले दस्ताने, रोज़री माला, पाप-स्वीकार कक्ष, सफेद दाढ़ी",
+      "quote": "प्रार्थना करो, आशा रखो और चिंता मत करो। चिंता व्यर्थ है। ईश्वर दयालु हैं और वे तुम्हारी प्रार्थना सुनेंगे।"
+    }
+  }
+}
