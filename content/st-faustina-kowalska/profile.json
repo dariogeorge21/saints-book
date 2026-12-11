@@ -1,0 +1,54 @@
+{
+  "id": "st-faustina-kowalska",
+  "name": "St. Maria Faustina Kowalska",
+  "latinName": "Sancta Maria Faustina Kowalska",
+  "epithet": "Apostle of Divine Mercy • Secretary of Divine Mercy",
+  "dateOfBirth": "August 25, 1905",
+  "beatifiedDate": "18 April 1993 by Pope John Paul II",
+  "canonisedDate": "30 April 2000 by Pope John Paul II",
+  "feastDate": "October 5",
+  "feastMonth": "October",
+  "era": "Modern Era",
+  "location": "Głogowiec, Łódź Voivodeship, Poland",
+  "patronage": [
+    "Mercy",
+    "City of Łódź, Poland",
+    "Those Seeking Forgiveness"
+  ],
+  "attributes": "Black religious habit of the Sisters of Our Lady of Mercy, Divine Mercy image with pale and red rays, diary, rosary",
+  "quote": "Jesus, I trust in You.",
+  "translations": {
+    "ml": {
+      "name": "വിശുദ്ധ മരിയ ഫൗസ്റ്റീന കൊവാൽസ്ക",
+      "epithet": "ദൈവകരുണയുടെ അപ്പസ്തോല • ദൈവകരുണയുടെ സെക്രട്ടറി",
+      "dateOfBirth": "ഓഗസ്റ്റ് 25, 1905",
+      "beatifiedDate": "1993 ഏപ്രിൽ 18, ജോൺ പോൾ രണ്ടാമൻ മാർപ്പാപ്പ",
+      "canonisedDate": "2000 ഏപ്രിൽ 30, ജോൺ പോൾ രണ്ടാമൻ മാർപ്പാപ്പ",
+      "feastDate": "ഒക്ടോബർ 5",
+      "location": "ഗ്ലോഗോവിക്, പോളണ്ട്",
+      "patronage": [
+        "ദൈവകരുണ",
+        "ലോഡ്സ് നഗരം, പോളണ്ട്",
+        "പാപമോചനം തേടുന്നവർ"
+      ],
+      "attributes": "കരുണയുടെ മാതാവിന്റെ സഭയുടെ കറുത്ത സന്യാസവസ്ത്രം, വെള്ളയും ചുവപ്പും രശ്മികളുള്ള ദൈവകരുണയുടെ ചിത്രം, ഡയറി, ജപമാല",
+      "quote": "യേശുവേ, ഞാൻ അങ്ങയിൽ ശരണപ്പെടുന്നു."
+    },
+    "hi": {
+      "name": "संत मारिया फॉस्टिना कोवाल्स्का",
+      "epithet": "ईश्वरीय दया की प्रेरित • ईश्वरीय दया की सचिव",
+      "dateOfBirth": "25 अगस्त, 1905",
+      "beatifiedDate": "18 अप्रैल 1993, पोप जॉन पॉल द्वितीय द्वारा",
+      "canonisedDate": "30 अप्रैल 2000, पोप जॉन पॉल द्वितीय द्वारा",
+      "feastDate": "5 अक्टूबर",
+      "location": "ग्लोगोविएक, पोलैंड",
+      "patronage": [
+        "ईश्वरीय दया",
+        "लोड्ज़ शहर, पोलैंड",
+        "क्षमा की खोज करने वाले"
+      ],
+      "attributes": "सिस्टर्स ऑफ आवर लेडी ऑफ मर्सी का काला धर्मवस्त्र, सफेद और लाल किरणों वाली ईश्वरीय दया की तस्वीर, डायरी, जपमाला",
+      "quote": "हे यीशु, मैं तुझ पर भरोसा रखता हूँ।"
+    }
+  }
+}

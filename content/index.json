@@ -9,7 +9,7 @@
     "ml",
     "hi"
   ],
-  "totalItems": 4,
+  "totalItems": 5,
   "items": [
     {
       "id": "st-alphonsa",
@@ -80,6 +80,30 @@
         "ml": {
           "shortStory": "content/st-euphrasia/ml/shortStory.md",
           "longStory": "content/st-euphrasia/ml/longStory.md"
+        }
+      }
+    },
+    {
+      "id": "st-faustina-kowalska",
+      "path": "content/st-faustina-kowalska",
+      "profile": "content/st-faustina-kowalska/profile.json",
+      "languages": [
+        "en",
+        "hi",
+        "ml"
+      ],
+      "stories": {
+        "en": {
+          "shortStory": "content/st-faustina-kowalska/en/shortStory.md",
+          "longStory": "content/st-faustina-kowalska/en/longStory.md"
+        },
+        "hi": {
+          "shortStory": "content/st-faustina-kowalska/hi/shortStory.md",
+          "longStory": "content/st-faustina-kowalska/hi/longStory.md"
+        },
+        "ml": {
+          "shortStory": "content/st-faustina-kowalska/ml/shortStory.md",
+          "longStory": "content/st-faustina-kowalska/ml/longStory.md"
         }
       }
     },
