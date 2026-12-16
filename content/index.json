@@ -154,6 +154,30 @@
           "longStory": "content/st-padre-pio/ml/longStory.md"
         }
       }
+    },
+    {
+      "id": "st-monica",
+      "path": "content/st-monica",
+      "profile": "content/st-monica/profile.json",
+      "languages": [
+        "en",
+        "hi",
+        "ml"
+      ],
+      "stories": {
+        "en": {
+          "shortStory": "content/st-monica/en/shortStory.md",
+          "longStory": "content/st-monica/en/longStory.md"
+        },
+        "hi": {
+          "shortStory": "content/st-monica/hi/shortStory.md",
+          "longStory": "content/st-monica/hi/longStory.md"
+        },
+        "ml": {
+          "shortStory": "content/st-monica/ml/shortStory.md",
+          "longStory": "content/st-monica/ml/longStory.md"
+        }
+      }
     }
   ]
 }

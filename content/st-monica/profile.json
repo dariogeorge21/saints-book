@@ -1,0 +1,66 @@
+{
+  "id": "st-monica",
+  "name": "St. Monica",
+  "latinName": "Sancta Monica",
+  "epithet": "Model of Christian Mothers • Patron of Wives and Difficult Marriages",
+  "dateOfBirth": "c. 331–332",
+  "beatifiedDate": "Pre-Congregation",
+  "canonisedDate": "Pre-Congregation",
+  "feastDate": "August 27",
+  "feastMonth": "August",
+  "era": "Early Church",
+  "location": "Tagaste, Numidia (modern Souk Ahras, Algeria)",
+  "patronage": [
+    "Mothers",
+    "Wives",
+    "Difficult marriages",
+    "Widows",
+    "Conversion of relatives",
+    "Alcoholics",
+    "Abuse victims"
+  ],
+  "attributes": "Tears, handkerchief, girdle, crucifix, book, Augustinian habit",
+  "quote": "This only I ask of you, that you remember me at the altar of the Lord, wherever you may be.",
+  "translations": {
+    "ml": {
+      "name": "വിശുദ്ധ മോനിക്ക",
+      "epithet": "ക്രിസ്തീയ മാതാക്കളുടെ മാതൃക • ഭാര്യമാരുടെയും ക്ലേശകരമായ ദാമ്പത്യങ്ങളുടെയും മധ്യസ്ഥ",
+      "dateOfBirth": "ഏകദേശം എ.ഡി. 331–332",
+      "beatifiedDate": "പ്രാരംഭകാല സഭ മുതൽ വണങ്ങപ്പെടുന്നു (Pre-Congregation)",
+      "canonisedDate": "പ്രാരംഭകാല സഭ മുതൽ വണങ്ങപ്പെടുന്നു (Pre-Congregation)",
+      "feastDate": "ഓഗസ്റ്റ് 27",
+      "location": "തഗാസ്തെ, നുമീഡിയ (ഇന്നത്തെ സൂഖ് അഹ്റാസ്, അൾജീരിയ)",
+      "patronage": [
+        "മാതാക്കൾ",
+        "ഭാര്യമാർ",
+        "ക്ലേശകരമായ ദാമ്പത്യങ്ങൾ",
+        "വിധവകൾ",
+        "ബന്ധുക്കളുടെ മാനസാന്തരം",
+        "മദ്യാസക്തിയിൽ നിന്ന് മോചനം തേടുന്നവർ",
+        "പീഡനങ്ങൾക്ക് ഇരയായവർ"
+      ],
+      "attributes": "കണ്ണീർ, തൂവാല, അരപ്പട്ട, ക്രൂശിതരൂപം, പുസ്തകം, അഗസ്തീനിയൻ സഭാവസ്ത്രം",
+      "quote": "നിങ്ങൾ എവിടെയായിരുന്നാലും കർത്താവിന്റെ ബലിപീഠത്തിങ്കൽ എന്നെ ഓർക്കണം എന്നതു മാത്രമാണ് ഞാൻ നിങ്ങളോട് അപേക്ഷിക്കുന്നത്."
+    },
+    "hi": {
+      "name": "संत मोनिका",
+      "epithet": "ईसाई माताओं की आदर्श • पत्नियों और कठिन विवाहों की संरक्षिका",
+      "dateOfBirth": "लगभग 331–332 ईस्वी",
+      "beatifiedDate": "पूर्व-कांग्रेगेशन (प्रारंभिक कलीसिया से सम्मानित)",
+      "canonisedDate": "पूर्व-कांग्रेगेशन (प्रारंभिक कलीसिया से संत घोषित)",
+      "feastDate": "27 अगस्त",
+      "location": "तगास्ते, नुमिडिया (आधुनिक सूक अहरास, अल्जीरिया)",
+      "patronage": [
+        "माताएँ",
+        "पत्नियाँ",
+        "कठिन विवाह",
+        "विधवाएँ",
+        "परिजनों का हृदय परिवर्तन",
+        "मद्यव्यसन से जूझ रहे लोग",
+        "दुर्व्यवहार के पीड़ित"
+      ],
+      "attributes": "आँसू, रूमाल, कमरबंद, क्रूस, पुस्तक, ऑगस्टिनियन वस्त्र",
+      "quote": "मैं तुमसे केवल इतना ही अनुरोध करती हूँ कि तुम जहाँ कहीं भी रहो, प्रभु की वेदी पर मुझे स्मरण रखना।"
+    }
+  }
+}
